@@ -1,0 +1,242 @@
+/* =====================================================
+   RESET & BASE
+===================================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-deep:    #0d1117;
+  --bg-moss:    #1a3d2b;
+  --green:      #6db87a;
+  --gold:       #e8b84b;
+  --copper:     #c4713a;
+  --rose:       #f2c4d0;
+  --cream:      #f0ece4;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  'Lato', system-ui, sans-serif;
+  --font-script:'Great Vibes', cursive;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   REVEAL ON SCROLL
+===================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+.reveal.visible          { opacity: 1; transform: translateY(0); }
+.reveal-delay-1          { transition-delay: 0.12s; }
+.reveal-delay-2          { transition-delay: 0.24s; }
+.reveal-delay-3          { transition-delay: 0.36s; }
+.reveal-delay-4          { transition-delay: 0.48s; }
+
+/* =====================================================
+   NAV
+===================================================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateZ(0);
+  transition: background 0.35s ease;
+}
+nav.scrolled {
+  background: rgba(13, 17, 23, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(232, 184, 75, 0.12);
+}
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.4rem; list-style: none; }
+.nav-links a {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.25s, color 0.25s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active { opacity: 1; color: var(--gold); }
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--cream);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* =====================================================
+   SHARED SECTION STYLES
+===================================================== */
+section { position: relative; overflow: hidden; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+
+.section-tag {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--green);
+  display: block;
+  margin-bottom: 0.9rem;
+}
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.2;
+}
+.section-phrase {
+  font-family: var(--font-script);
+  font-size: 1.4rem;
+  color: var(--rose);
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* =====================================================
+   VINE DIVIDER
+===================================================== */
+.vine-divider {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  opacity: 0.2;
+}
+.vine-corner {
+  position: absolute;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.82rem 2.5rem;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+}
+.btn:hover {
+  background: var(--gold);
+  color: var(--bg-deep);
+  box-shadow: 0 0 24px rgba(232, 184, 75, 0.25);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer {
+  background: #080c10;
+  border-top: 1px solid rgba(232, 184, 75, 0.1);
+  padding: 2.6rem 2rem;
+  text-align: center;
+}
+.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.footer-name {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--cream);
+  opacity: 0.65;
+}
+.footer-copy { font-size: 0.7rem; color: rgba(240,236,228,0.28); letter-spacing: 0.08em; }
+.footer-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(240,236,228,0.4);
+  text-decoration: none;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  transition: color 0.25s;
+}
+.footer-ig:hover { color: var(--gold); }
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1.4rem; }
+}
+@media (max-width: 640px) {
+  nav { padding: 1rem; }
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(13,17,23,0.97);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 1rem; }
+  .nav-toggle { display: flex; }
+}

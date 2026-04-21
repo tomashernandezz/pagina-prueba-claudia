@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería | Claudia Parodi · Artista Visual</title>
+  <meta name="description" content="Galería de obras de Claudia Parodi. Figurativismo orgánico-mítico, mujeres fusionadas con la naturaleza." />
+  <link rel="canonical" href="https://claudiaparodi.art/galeria.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── GALERÍA ──────────────────────────────────── */
+    #galeria {
+      background: var(--bg-deep);
+      padding: 9rem 0 7rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.4rem;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item.circle {
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 20px rgba(232,184,75,0.15);
+      aspect-ratio: 1;
+    }
+    .gallery-item.rect { border-radius: 3px; }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item.wide { grid-column: span 2; }
+
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item.circle   .gallery-placeholder { aspect-ratio: 1; }
+    .gallery-item.tall     .gallery-placeholder { min-height: 360px; }
+    .gallery-item.wide     .gallery-placeholder { height: 260px; }
+    .gallery-item.rect:not(.tall):not(.wide) .gallery-placeholder { aspect-ratio: 1; }
+
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13,17,23,0.68);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      border-radius: inherit;
+      padding: 1rem;
+      text-align: center;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-item:hover img,
+    .gallery-item:hover .gallery-placeholder { transform: scale(1.05); }
+    .gallery-title {
+      font-family: var(--font-script);
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .gallery-year {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── FILOSOFÍA ────────────────────────────────── */
+    #filosofia {
+      background: var(--bg-moss);
+      padding: 8rem 0;
+      text-align: center;
+      position: relative;
+    }
+    #filosofia::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 45% at 18% 40%, rgba(109,184,122,0.09) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 55% at 82% 55%, rgba(232,184,75,0.06) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .filosofia-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .filosofia-quote {
+      font-family: var(--font-script);
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: var(--cream);
+      line-height: 1.3;
+      margin-bottom: 2rem;
+    }
+    .filosofia-divider {
+      width: 60px; height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 2.2rem;
+    }
+    .filosofia-intro {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-style: italic;
+      color: rgba(240,236,228,0.7);
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.85;
+    }
+    .filosofia-blocks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.4rem;
+      margin-top: 4rem;
+      text-align: left;
+    }
+    .filosofia-block h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .filosofia-block h3 .icon { color: var(--green); font-size: 0.9rem; }
+    .filosofia-block p {
+      font-size: 0.88rem;
+      color: rgba(240,236,228,0.68);
+      line-height: 1.95;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.tall { grid-row: span 1; }
+      .gallery-item.wide { grid-column: span 2; }
+      .filosofia-blocks { grid-template-columns: 1fr; gap: 1.6rem; }
+    }
+    @media (max-width: 560px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="main-nav" aria-label="Navegación principal">
+  <a href="index.html" class="nav-logo">CP · Arte</a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+    <li><a href="galeria.html">Galería</a></li>
+    <li><a href="galeria.html#filosofia">Proceso</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- GALERÍA -->
+  <section id="galeria" aria-labelledby="galeria-title">
+    <div class="container">
+      <header class="section-header">
+        <span class="section-tag reveal">Galería</span>
+        <h1 id="galeria-title" class="reveal reveal-delay-1" style="font-family:var(--font-serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:var(--cream);">Obras</h1>
+        <span class="section-phrase reveal reveal-delay-2">donde la piel se convierte en corteza</span>
+      </header>
+
+      <div class="gallery-grid" role="list" aria-label="Galería de obras de Claudia Parodi">
+
+        <article class="gallery-item circle reveal" role="listitem">
+          <div class="gallery-placeholder" style="background:radial-gradient(ellipse at 35% 40%,#2d5a3d,#1a3d2b 50%,#0d2419);">
+            <svg viewBox="0 0 200 200" width="110" aria-hidden="true">
+              <ellipse cx="100" cy="112" rx="33" ry="48" fill="#6db87a" opacity="0.28"/>
+              <path d="M100,62 C90,42 76,37 73,51 C70,65 86,74 100,70" fill="#6db87a" opacity="0.5"/>
+              <path d="M100,58 C110,38 124,33 127,47 C130,61 115,70 100,66" fill="#e8b84b" opacity="0.38"/>
+              <circle cx="100" cy="96" r="19" fill="none" stroke="#f2c4d0" stroke-width="1" opacity="0.45"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-title">La que florece</span>
+            <span class="gallery-year">2024 · Mixta sobre tela</span>
+          </div>
+        </article>
+
+        <article class="gallery-item rect tall reveal reveal-delay-1" role="listitem">
+          <div class="gallery-placeholder" style="background:linear-gradient(170deg,#1e4a33,#2a5c40 40%,#0d2419);">
+            <svg viewBox="0 0 180 280" width="90" aria-hidden="true">
+              <path d="M90,22 C80,62 62,102 52,142 C42,182 52,228 90,258" fill="none" stroke="#6db87a" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M90,22 C100,62 118,102 128,142 C138,182 128,228 90,258" fill="none" stroke="#6db87a" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M72,82 C52,72 38,84 40,98 C42,112 64,108 73,98" fill="#6db87a" opacity="0.32"/>
+              <path d="M108,82 C128,72 142,84 140,98 C138,112 116,108 107,98" fill="#e8b84b" opacity="0.28"/>
+              <circle cx="90" cy="22" r="11" fill="#f2c4d0" opacity="0.38"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-title">Raíces</span>
+            <span class="gallery-year">2024 · Óleo sobre lienzo</span>
+          </div>
+        </article>
+
+        <article class="gallery-item circle reveal reveal-delay-2" role="listitem">
+          <div class="gallery-placeholder" style="background:radial-gradient(ellipse at 58% 44%,#3d1a2b,#1a0d17 52%,#2b1a0d);">
+            <svg viewBox="0 0 200 200" width="105" aria-hidden="true">
+              <circle cx="100" cy="100" r="52" fill="none" stroke="#e8b84b" stroke-width="0.8" opacity="0.38"/>
+              <circle cx="100" cy="100" r="36" fill="#c4713a" opacity="0.18"/>
+              <path d="M100,62 C114,57 128,67 126,81 C124,95 107,97 100,88 C93,97 76,95 74,81 C72,67 86,57 100,62Z" fill="#c4713a" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-title">Luna de tierra</span>
+            <span class="gallery-year">2023 · Acrílico</span>
+          </div>
+        </article>
+
+        <article class="gallery-item rect reveal reveal-delay-3" role="listitem">
+          <div class="gallery-placeholder" style="background:linear-gradient(135deg,#0d1117,#1a2d1e 50%,#2b3d1a);">
+            <svg viewBox="0 0 180 180" width="95" aria-hidden="true">
+              <path d="M42,138 C62,100 82,80 102,62 C122,44 146,38 155,57 C164,76 149,100 129,114 C109,128 80,133 60,148Z" fill="#6db87a" opacity="0.22"/>
+              <circle cx="100" cy="76" r="23" fill="none" stroke="#f2c4d0" stroke-width="1.1" opacity="0.38"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-title">El abrazo del musgo</span>
+            <span class="gallery-year">2023 · Mixta</span>
+          </div>
+        </article>
+
+        <article class="gallery-item rect wide reveal" role="listitem">
+          <div class="gallery-placeholder" style="background:linear-gradient(90deg,#1a3d2b,#0d2419 30%,#2b1a0d 70%,#3d2b1a);">
+            <svg viewBox="0 0 360 200" width="190" aria-hidden="true">
+              <g opacity="0.42">
+                <path d="M62,178 C67,140 57,100 72,70 C87,40 106,30 116,55 C126,80 111,120 116,158" fill="#6db87a" opacity="0.28"/>
+                <path d="M142,178 C147,130 137,90 157,60 C177,30 196,26 200,55 C204,84 185,128 190,168" fill="#6db87a" opacity="0.24"/>
+                <path d="M222,178 C227,144 217,110 232,80 C247,50 263,46 268,68 C273,90 258,130 262,164" fill="#e8b84b" opacity="0.2"/>
+                <path d="M296,178 C299,150 291,120 306,94 C321,68 338,66 340,88 C342,110 328,144 332,170" fill="#6db87a" opacity="0.26"/>
+              </g>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-title">Bosque interior</span>
+            <span class="gallery-year">2024 · Óleo</span>
+          </div>
+        </article>
+
+        <article class="gallery-item circle reveal reveal-delay-1" role="listitem">
+          <div class="gallery-placeholder" style="background:radial-gradient(ellipse at 40% 50%,#2b3d1a,#1a2b0d 58%,#0d1117);">
+            <svg viewBox="0 0 200 200" width="105" aria-hidden="true">
+              <path d="M100,158 C80,128 62,100 72,76 C82,52 106,48 116,72 C126,96 112,124 122,150" fill="none" stroke="#6db87a" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse cx="74" cy="106" rx="19" ry="11" transform="rotate(-28 74 106)" fill="#6db87a" opacity="0.32"/>
+              <ellipse cx="118" cy="90" rx="17" ry="10" transform="rotate(22 118 90)" fill="#e8b84b" opacity="0.28"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-title">Enredadera</span>
+            <span class="gallery-year">2023 · Acrílico sobre tela</span>
+          </div>
+        </article>
+
+        <article class="gallery-item circle reveal reveal-delay-2" role="listitem">
+          <div class="gallery-placeholder" style="background:radial-gradient(ellipse at 54% 40%,#3d2b1a,#2b1a0d 54%,#1a0d07);">
+            <svg viewBox="0 0 200 200" width="105" aria-hidden="true">
+              <circle cx="100" cy="100" r="43" fill="#c4713a" opacity="0.14"/>
+              <path d="M100,56 C108,66 114,78 111,90 C108,102 95,107 88,97 C81,87 86,72 100,56Z" fill="#c4713a" opacity="0.38"/>
+              <path d="M100,56 C92,66 86,78 89,90 C92,102 105,107 112,97 C119,87 114,72 100,56Z" fill="#f2c4d0" opacity="0.32"/>
+              <circle cx="100" cy="80" r="7" fill="#e8b84b" opacity="0.48"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-title">Sangre de flor</span>
+            <span class="gallery-year">2024 · Mixta</span>
+          </div>
+        </article>
+
+        <article class="gallery-item rect reveal reveal-delay-3" role="listitem">
+          <div class="gallery-placeholder" style="background:linear-gradient(160deg,#1a3d2b,#0d1117 58%,#1e1a0d);">
+            <svg viewBox="0 0 180 180" width="95" aria-hidden="true">
+              <path d="M22,100 C60,86 80,96 100,80 C120,64 140,76 158,66" fill="none" stroke="#6db87a" stroke-width="1.4" opacity="0.48"/>
+              <path d="M22,120 C60,106 80,116 100,100 C120,84 140,96 158,86" fill="none" stroke="#6db87a" stroke-width="0.9" opacity="0.32"/>
+              <path d="M22,140 C60,126 80,136 100,120 C120,104 140,116 158,106" fill="none" stroke="#e8b84b" stroke-width="0.7" opacity="0.28"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-title">Agua quieta</span>
+            <span class="gallery-year">2023 · Acuarela</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="vine-divider" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 40" preserveAspectRatio="none" height="40">
+      <path d="M0,20 C180,5 360,35 540,20 C720,5 900,35 1080,20 C1260,5 1360,35 1440,20 L1440,40 L0,40Z" fill="#1a3d2b"/>
+    </svg>
+  </div>
+
+  <!-- FILOSOFÍA -->
+  <section id="filosofia" aria-labelledby="filosofia-title">
+    <div class="container">
+      <div class="filosofia-inner">
+        <span class="section-tag reveal">Proceso · Filosofía</span>
+        <blockquote class="filosofia-quote reveal reveal-delay-1" id="filosofia-title">
+          "La magia está en lo que nos rodea"
+        </blockquote>
+        <div class="filosofia-divider reveal reveal-delay-2"></div>
+        <p class="filosofia-intro reveal reveal-delay-2">
+          Cada pintura es un acto de atención. Me siento frente al lienzo como quien se sienta frente a alguien que necesita ser escuchado. El gesto, el color, la forma — todo habla de lo que no tiene palabras.
+        </p>
+        <div class="filosofia-blocks">
+          <div class="filosofia-block reveal">
+            <h3><span class="icon" aria-hidden="true">✦</span> Lo orgánico</h3>
+            <p>La naturaleza no miente. En sus formas encuentro el espejo más honesto de lo humano: los ciclos, la muerte que engendra vida, la raíz que sostiene lo que no se ve.</p>
+          </div>
+          <div class="filosofia-block reveal reveal-delay-1">
+            <h3><span class="icon" aria-hidden="true">✦</span> Lo femenino</h3>
+            <p>Mis figuras son mujeres que no piden permiso para florecer. Son cuerpos que recuerdan su origen vegetal, que saben que estar enraizadas es la condición del vuelo.</p>
+          </div>
+          <div class="filosofia-block reveal reveal-delay-2">
+            <h3><span class="icon" aria-hidden="true">✦</span> Lo mítico</h3>
+            <p>Hay verdades que solo caben en símbolo. La mitología, los arquetipos, lo sagrado femenino: son el lenguaje de fondo que sostiene cada capa de pintura.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <span class="footer-name">Claudia Parodi</span>
+    <a href="https://www.instagram.com/claudiaparodi.art" class="footer-ig" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Claudia Parodi">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      @claudiaparodi.art
+    </a>
+    <span class="footer-copy">&copy; 2025 Claudia Parodi · claudiaparodi.art</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
